@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advanced Therapies Programme Cockpit (illustrative demo)</title>
+<meta name="claude:search" content="An interactive demo dashboard for running a cell and gene therapy business unit: a portfolio of AAV gene therapy, lentiviral cell therapy and CDMO client projects with stage gates, risk status, decisions due and an AI-written weekly digest. Click a programme to see its detail. All data is made up for illustration. Resembles a PMO portfolio cockpit or programme governance dashboard.">
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#5d6877;--line:#dde2e9;--accent:#1f5eff;--g:#1f9d6b;--a:#d98a00;--r:#d23b3b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:1100px;margin:0 auto;padding:20px 16px 48px}
+header h1{font-size:1.45rem;margin:0 0 4px}
+header p{margin:0;color:var(--mute);font-size:.95rem}
+.banner{margin:14px 0;padding:10px 14px;border:1px solid #f0d9a8;background:#fff7e3;border-radius:8px;font-size:.88rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.tile b{display:block;font-size:1.6rem}
+.tile span{color:var(--mute);font-size:.82rem}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.bar button{border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:999px;cursor:pointer;font:inherit;font-size:.85rem}
+.bar button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1.6fr 1fr;gap:14px}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:6px 0;overflow:hidden}
+.row{display:grid;grid-template-columns:1.4fr 1.6fr 70px;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);cursor:pointer;width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left;font:inherit;color:inherit}
+.row:first-of-type{border-top:0}
+.row:hover,.row[aria-selected=true]{background:#eef3ff}
+.row small{display:block;color:var(--mute)}
+.stages{display:flex;gap:3px}
+.stages i{flex:1;height:8px;border-radius:3px;background:#e3e7ee}
+.stages i.on{background:var(--accent)}
+.stages i.cur{background:#7aa2ff}
+.rag{display:inline-flex;align-items:center;gap:6px;font-size:.82rem}
+.rag:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.G{--c:var(--g)}.A{--c:var(--a)}.R{--c:var(--r)}
+.side{padding:14px 16px}
+.side h2{font-size:1rem;margin:0 0 6px}
+.side h3{font-size:.8rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);margin:14px 0 4px}
+.side p,.side li{font-size:.9rem;margin:4px 0}
+.side ul{padding-left:18px;margin:4px 0}
+.digest{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.digest h2{font-size:1rem;margin:0 0 8px}
+.digest .tag{font-size:.75rem;color:var(--mute)}
+.digest ul{padding-left:18px;margin:6px 0}
+.legend{font-size:.8rem;color:var(--mute);padding:8px 14px 4px}
+footer{margin-top:20px;font-size:.8rem;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<h1>Advanced Therapies Programme Cockpit</h1>
+<p>One view of the gene therapy, cell therapy and CDMO portfolio: where each programme stands, what is at risk, and which decisions are due.</p>
+</header>
+<div class="banner"><strong>Illustrative demo.</strong> Every programme, date and status below is made up. The shape follows what Intas publishes about its Centre of Cell &amp; Gene Therapy (6 AAV gene therapy and 3 lentiviral cell therapy programmes, plus a CDMO business). It is not Intas data.</div>
+
+<div class="tiles" id="tiles"></div>
+
+<div class="bar" id="filters" role="group" aria-label="Filter by platform"></div>
+
+<div class="grid">
+<div class="card" id="list" role="listbox" aria-label="Programmes"></div>
+<div class="card side" id="detail" aria-live="polite"></div>
+</div>
+
+<div class="digest">
+<h2>Monday digest <span class="tag">(written automatically from the tracker, then reviewed by a person)</span></h2>
+<ul id="digest"></ul>
+<p class="tag">How it works: the team updates status in one sheet. A scheduled LLM step reads it, drafts this summary, flags gates slipping more than 2 weeks, and lists decisions needed. A person checks it before it goes out. Nothing confidential leaves the company environment.</p>
+</div>
+
+<footer>Stages: Discovery, Process development, Tox and GMP readiness, Regulatory filing, Clinic / Delivery. CDMO projects use: Scoping, Tech transfer, Engineering run, GMP batch, Release.</footer>
+</div>
+
+<script>
+const STAGES={P:["Discovery","Process dev","Tox & GMP","Filing","Clinic"],C:["Scoping","Tech transfer","Eng. run","GMP batch","Release"]};
+const D=[
+{id:"A1",n:"A1 · Blood disorder (AAV)",p:"AAV",s:3,r:"G",own:"R&D + Process Dev",nx:"Tox study read-out, due in 3 weeks",risk:"Low. Vector titre is stable across the last three runs.",dec:"Approve GMP slot for first clinical batch."},
+{id:"A2",n:"A2 · Blood disorder (AAV)",p:"AAV",s:2,r:"A",own:"Process Dev",nx:"Scale-up run, due in 5 weeks",risk:"Medium. Empty/full capsid ratio below target at 200 L.",dec:"Decide whether to extend purification development by 4 weeks."},
+{id:"A3",n:"A3 · Eye disease (AAV)",p:"AAV",s:2,r:"G",own:"R&D",nx:"Potency assay qualification",risk:"Low.",dec:"None this week."},
+{id:"A4",n:"A4 · Muscular dystrophy (AAV)",p:"AAV",s:1,r:"A",own:"R&D",nx:"Dose-ranging design",risk:"Medium. Dependency on a single plasmid supplier.",dec:"Approve a second plasmid source."},
+{id:"A5",n:"A5 · Rare disease (AAV)",p:"AAV",s:1,r:"G",own:"R&D",nx:"Capsid selection",risk:"Low.",dec:"None this week."},
+{id:"A6",n:"A6 · Rare disease (AAV)",p:"AAV",s:0,r:"G",own:"R&D",nx:"Target validation",risk:"Low.",dec:"None this week."},
+{id:"L1",n:"L1 · Blood cancer (lentiviral cell therapy)",p:"Lentiviral",s:3,r:"A",own:"Clinical + Regulatory",nx:"Regulatory meeting prep",risk:"Medium. Starting-material quality rules are still evolving.",dec:"Agree the regulatory strategy for the starting material."},
+{id:"L2",n:"L2 · Blood cancer (lentiviral cell therapy)",p:"Lentiviral",s:2,r:"G",own:"Process Dev",nx:"Closed-system manufacturing run",risk:"Low.",dec:"None this week."},
+{id:"L3",n:"L3 · Solid tumour (lentiviral cell therapy)",p:"Lentiviral",s:1,r:"R",own:"R&D",nx:"Construct redesign",risk:"High. In-vitro potency fell short; timeline likely to slip 8 weeks.",dec:"Go / no-go on the redesign, or stop and re-allocate the team."},
+{id:"C1",n:"C1 · Client plasmid DNA (CDMO)",p:"CDMO",s:3,r:"G",own:"Operations",nx:"GMP batch, 2 weeks",risk:"Low. Raw materials received.",dec:"None this week."},
+{id:"C2",n:"C2 · Client AAV vector (CDMO)",p:"CDMO",s:1,r:"A",own:"Business + Tech Transfer",nx:"Tech transfer package sign-off",risk:"Medium. Client has changed the assay twice; scope creep.",dec:"Agree a change-control fee and a freeze date with the client."},
+{id:"C3",n:"C3 · Client lentiviral vector (CDMO)",p:"CDMO",s:0,r:"G",own:"Business",nx:"Quotation and scope",risk:"Low.",dec:"Approve pricing."}
+];
+let filter="All",sel="L3";
+const el=id=>document.getElementById(id);
+function tiles(){
+  const list=D.filter(x=>filter==="All"||x.p===filter);
+  const c=k=>list.filter(x=>x.r===k).length;
+  const dec=list.filter(x=>x.dec!=="None this week.").length;
+  el("tiles").innerHTML=[["Programmes in view",list.length],["On track",c("G")],["Watch",c("A")],["At risk",c("R")],["Decisions due",dec]]
+    .map(([a,b])=>`<div class="tile"><b>${b}</b><span>${a}</span></div>`).join("");
+}
+function filters(){
+  el("filters").innerHTML=["All","AAV","Lentiviral","CDMO"].map(f=>`<button aria-pressed="${f===filter}" data-f="${f}">${f==="All"?"All platforms":f}</button>`).join("");
+  el("filters").querySelectorAll("button").forEach(b=>b.onclick=()=>{filter=b.dataset.f;render()});
+}
+function list(){
+  const items=D.filter(x=>filter==="All"||x.p===filter);
+  if(!items.find(x=>x.id===sel))sel=items[0].id;
+  const rl={G:"On track",A:"Watch",R:"At risk"};
+  el("list").innerHTML=`<div class="legend">Bars show stage reached. Click a row for detail.</div>`+items.map(x=>{
+    const st=STAGES[x.p==="CDMO"?"C":"P"];
+    return `<button class="row" role="option" aria-selected="${x.id===sel}" data-id="${x.id}">
+      <span>${x.n}<small>${st[x.s]}</small></span>
+      <span class="stages" aria-label="Stage ${x.s+1} of 5">${st.map((_,i)=>`<i class="${i<x.s?"on":i===x.s?"cur":""}"></i>`).join("")}</span>
+      <span class="rag ${x.r}">${rl[x.r]}</span></button>`}).join("");
+  el("list").querySelectorAll(".row").forEach(b=>b.onclick=()=>{sel=b.dataset.id;list();detail()});
+}
+function detail(){
+  const x=D.find(y=>y.id===sel);if(!x)return;
+  const st=STAGES[x.p==="CDMO"?"C":"P"];
+  const t=s=>{const d=document.createElement("div");d.textContent=s;return d.innerHTML};
+  el("detail").innerHTML=`<h2>${t(x.n)}</h2><p><b>Stage:</b> ${st[x.s]}</p><p><b>Owner:</b> ${t(x.own)}</p>
+  <h3>Next milestone</h3><p>${t(x.nx)}</p><h3>Risk</h3><p>${t(x.risk)}</p><h3>Decision needed</h3><p>${t(x.dec)}</p>`;
+}
+function digest(){
+  const risk=D.filter(x=>x.r==="R"),watch=D.filter(x=>x.r==="A"),dec=D.filter(x=>x.dec!=="None this week.");
+  el("digest").innerHTML=
+   `<li><b>${D.length} programmes:</b> ${D.filter(x=>x.r==="G").length} on track, ${watch.length} on watch, ${risk.length} at risk.</li>`+
+   risk.map(x=>`<li><b>At risk:</b> ${x.n.split(" · ")[0]}. ${x.risk}</li>`).join("")+
+   `<li><b>${dec.length} decisions this week:</b> ${dec.map(x=>x.n.split(" · ")[0]).join(", ")}.</li>`+
+   `<li><b>Cross-programme pattern:</b> two programmes depend on a single supplier or an external rule change. Worth a joint risk review.</li>`;
+}
+function render(){filters();tiles();list();detail()}
+digest();render();
+</script>
+</body>
+</html>

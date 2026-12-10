@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CDMO Client Project Governance (illustrative one-pager)</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1c2430;--mute:#5d6877;--line:#dde2e9;--accent:#1f5eff;--g:#1f9d6b;--a:#d98a00;--r:#d23b3b}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.4rem;margin:0 0 4px}h2{font-size:1.05rem;margin:0 0 8px}
+p.sub{margin:0;color:var(--mute)}
+.banner{margin:14px 0;padding:10px 14px;border:1px solid #f0d9a8;background:#fff7e3;border-radius:8px;font-size:.88rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.gates{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+@media(max-width:760px){.gates{grid-template-columns:1fr}}
+.gate{border:1px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.85rem;background:#fbfcfe}
+.gate b{display:block;margin-bottom:2px}
+.gate span{color:var(--mute)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:7px 8px;border-top:1px solid var(--line);vertical-align:top}
+th{font-size:.75rem;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);border-top:0}
+.pill{display:inline-block;padding:2px 8px;border-radius:999px;font-size:.78rem;color:#fff}
+.Open{background:var(--a)}.Approved{background:var(--g)}.Rejected{background:var(--r)}.Quoted{background:var(--accent)}
+.calc{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:block;font-size:.8rem;color:var(--mute)}
+input,select{width:100%;padding:7px 8px;border:1px solid var(--line);border-radius:6px;font:inherit;margin-top:2px}
+.out{margin-top:12px;padding:10px 12px;background:#eef3ff;border-radius:8px;font-size:.95rem}
+.out b{font-size:1.15rem}
+ul{padding-left:18px;margin:6px 0}li{margin:3px 0;font-size:.9rem}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.cols{grid-template-columns:1fr}}
+button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin-top:8px}
+footer{font-size:.8rem;color:var(--mute);margin-top:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>CDMO Client Project Governance</h1>
+<p class="sub">One page covering the three things that decide whether a contract manufacturing project stays on time and on budget: tech transfer gates, scope changes, and change-control fees.</p>
+<div class="banner"><strong>Illustrative.</strong> The project, amounts and rates are made up. The structure is a starting template to adapt, not Intas practice.</div>
+
+<div class="card">
+<h2>1. Tech transfer gates (client to CDMO)</h2>
+<div class="gates" id="gates"></div>
+<p class="sub" style="margin-top:8px;font-size:.85rem">Each gate needs a named owner on both sides and a written pass/fail criterion. Moving past a gate with open items is logged as a risk, not ignored.</p>
+</div>
+
+<div class="card">
+<h2>2. Change register</h2>
+<table id="reg"><thead><tr><th>ID</th><th>Request</th><th>Raised by</th><th>Time impact</th><th>Cost impact</th><th>Status</th></tr></thead><tbody></tbody></table>
+<p class="sub" style="margin-top:8px;font-size:.85rem" id="regsum"></p>
+</div>
+
+<div class="card">
+<h2>3. Change-control fee estimator</h2>
+<div class="calc">
+<label>Scientist / engineer days<input id="days" type="number" min="0" value="6"></label>
+<label>Day rate (USD)<input id="rate" type="number" min="0" value="900"></label>
+<label>Materials and consumables (USD)<input id="mat" type="number" min="0" value="4000"></label>
+<label>Re-planning and QA review fee (%)<input id="pm" type="number" min="0" value="12"></label>
+<label>Change type
+<select id="type"><option value="1">Assay or method change</option><option value="1.25">Scope change after tech transfer</option><option value="1.5">Change during or after engineering run</option></select></label>
+</div>
+<div class="out" id="out"></div>
+<p class="sub" style="font-size:.82rem">Rule of thumb in the template: the later a change arrives, the higher the multiplier, and every change comes with a revised timeline the client signs.</p>
+</div>
+
+<div class="cols">
+<div class="card"><h2>Governance rhythm</h2>
+<ul><li><b>Weekly:</b> joint project call, change register review, risks and decisions.</li>
+<li><b>Per gate:</b> sign-off meeting with both quality teams.</li>
+<li><b>Monthly:</b> steering committee: cost, timeline, relationship health.</li>
+<li><b>Any change:</b> impact assessment within 3 working days, quote within 5.</li></ul></div>
+<div class="card"><h2>Early warning signs</h2>
+<ul><li>Second assay change in one project.</li>
+<li>Tech transfer package accepted with open questions.</li>
+<li>Raw material lead time longer than the plan assumes.</li>
+<li>Client decisions arriving later than the plan needs.</li></ul></div>
+</div>
+
+<footer>Part of a set of three illustrative demos. Questions to ask an operator: Which change types cause the most disputes? Who signs a fee quote? How are fees written into the master services agreement?</footer>
+</div>
+<script>
+const G=[["Scoping","Requirements and quote agreed"],["Tech transfer","Package reviewed, gaps closed"],["Engineering run","Process shown to work at scale"],["GMP batch","Batch record approved"],["Release","QA release and handover"]];
+document.getElementById("gates").innerHTML=G.map((g,i)=>`<div class="gate"><b>${i+1}. ${g[0]}</b><span>${g[1]}</span></div>`).join("");
+const R=[["CR-01","Change potency assay method","Client",5,0,"Approved"],["CR-02","Add second purification step","Client",14,9500,"Quoted"],["CR-03","Extra release test at client request","Client",3,2200,"Open"],["CR-04","Move batch to earlier slot","Client",-7,6000,"Rejected"]];
+const tb=document.querySelector("#reg tbody");
+R.forEach(r=>{const tr=document.createElement("tr");[r[0],r[1],r[2],(r[3]>0?"+":"")+r[3]+" days","$"+r[4].toLocaleString(),null].forEach((v,i)=>{const td=document.createElement("td");if(i===5){const s=document.createElement("span");s.className="pill "+r[5];s.textContent=r[5];td.appendChild(s)}else td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)});
+const open=R.filter(r=>r[5]==="Open"||r[5]==="Quoted");
+document.getElementById("regsum").textContent=`${open.length} changes awaiting a decision. Total value pending: $${open.reduce((a,r)=>a+r[4],0).toLocaleString()}. Net timeline effect if approved: +${open.reduce((a,r)=>a+r[3],0)} days.`;
+function calc(){
+  const v=id=>parseFloat(document.getElementById(id).value)||0;
+  const base=v("days")*v("rate")+v("mat"),fee=base*(1+v("pm")/100)*parseFloat(document.getElementById("type").value);
+  document.getElementById("out").innerHTML=`Estimated change fee: <b>$${Math.round(fee).toLocaleString()}</b><br><span style="color:#5d6877;font-size:.85rem">Effort and materials $${Math.round(base).toLocaleString()}, plus ${v("pm")}% re-planning and QA, times the timing multiplier.</span>`;
+}
+["days","rate","mat","pm","type"].forEach(i=>document.getElementById(i).addEventListener("input",calc));calc();
+</script>
+</body>
+</html>

@@ -34,15 +34,16 @@ ul{padding-left:18px;margin:6px 0}li{margin:3px 0;font-size:.9rem}
 button{font:inherit;padding:6px 12px;border-radius:6px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer;margin-top:8px}
 footer{font-size:.8rem;color:var(--mute);margin-top:18px}
 </style>
-</head>
+<style>.gl{background:#fff;border:1px solid #dde2e9;border-radius:10px;padding:14px 16px;margin:12px 0}.gl h2{font-size:1.05rem;margin:0 0 8px}.gl dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:.88rem}.gl dt{font-weight:700}.gl dd{margin:0;color:#3b4654}@media(max-width:640px){.gl dl{grid-template-columns:1fr}}</style></head>
 <body>
 <div class="wrap">
 <h1>CDMO Client Project Governance</h1>
+<p class="sub" style="font-weight:600">CDMO = Contract Development and Manufacturing Organisation: a company that develops and makes medicines for other companies.</p>
 <p class="sub">One page covering the three things that decide whether a contract manufacturing project stays on time and on budget: tech transfer gates, scope changes, and change-control fees.</p>
 <div class="banner"><strong>Illustrative.</strong> The project, amounts and rates are made up. The structure is a starting template to adapt, not Intas practice.</div>
 
 <div class="card">
-<h2>1. Tech transfer gates (client to CDMO)</h2>
+<h2>1. Tech transfer (technology transfer) gates, client to CDMO</h2>
 <div class="gates" id="gates"></div>
 <p class="sub" style="margin-top:8px;font-size:.85rem">Each gate needs a named owner on both sides and a written pass/fail criterion. Moving past a gate with open items is logged as a risk, not ignored.</p>
 </div>
@@ -59,7 +60,7 @@ footer{font-size:.8rem;color:var(--mute);margin-top:18px}
 <label>Scientist / engineer days<input id="days" type="number" min="0" value="6"></label>
 <label>Day rate (USD)<input id="rate" type="number" min="0" value="900"></label>
 <label>Materials and consumables (USD)<input id="mat" type="number" min="0" value="4000"></label>
-<label>Re-planning and QA review fee (%)<input id="pm" type="number" min="0" value="12"></label>
+<label>Re-planning and QA (Quality Assurance) review fee (%)<input id="pm" type="number" min="0" value="12"></label>
 <label>Change type
 <select id="type"><option value="1">Assay or method change</option><option value="1.25">Scope change after tech transfer</option><option value="1.5">Change during or after engineering run</option></select></label>
 </div>
@@ -80,7 +81,7 @@ footer{font-size:.8rem;color:var(--mute);margin-top:18px}
 <li>Client decisions arriving later than the plan needs.</li></ul></div>
 </div>
 
-<footer>Part of a set of three illustrative demos. Questions to ask an operator: Which change types cause the most disputes? Who signs a fee quote? How are fees written into the master services agreement?</footer>
+<div class="gl"><h2>Plain-English glossary: what the abbreviations mean</h2><dl><dt>CDMO</dt><dd>Contract Development and Manufacturing Organisation: a company that develops and makes medicines for other companies.</dd><dt>Tech transfer</dt><dd>Technology transfer: moving a manufacturing process and its test methods from the client (or lab) to the plant that will make it.</dd><dt>Engineering run</dt><dd>A trial batch at working scale, run before the formal GMP batch to show the process works.</dd><dt>GMP</dt><dd>Good Manufacturing Practice: the quality rules a medicine must be made under to be used in people.</dd><dt>QA</dt><dd>Quality Assurance: the team that approves batches, documents and changes.</dd><dt>Potency assay</dt><dd>A laboratory test that shows whether the product does what it is meant to do.</dd><dt>MSA</dt><dd>Master Services Agreement: the main contract between a CDMO and its client.</dd><dt>USD</dt><dd>United States dollars.</dd></dl></div><footer>Part of a set of three illustrative demos. Questions to ask an operator: Which change types cause the most disputes? Who signs a fee quote? How are fees written into the master services agreement (MSA)?</footer>
 </div>
 <script>
 const G=[["Scoping","Requirements and quote agreed"],["Tech transfer","Package reviewed, gaps closed"],["Engineering run","Process shown to work at scale"],["GMP batch","Batch record approved"],["Release","QA release and handover"]];

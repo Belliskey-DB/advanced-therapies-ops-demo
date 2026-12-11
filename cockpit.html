@@ -46,14 +46,14 @@ header p{margin:0;color:var(--mute);font-size:.95rem}
 .legend{font-size:.8rem;color:var(--mute);padding:8px 14px 4px}
 footer{margin-top:20px;font-size:.8rem;color:var(--mute)}
 </style>
-</head>
+<style>.gl{background:#fff;border:1px solid #dde2e9;border-radius:10px;padding:14px 16px;margin:12px 0}.gl h2{font-size:1.05rem;margin:0 0 8px}.gl dl{margin:0;display:grid;grid-template-columns:max-content 1fr;gap:6px 14px;font-size:.88rem}.gl dt{font-weight:700}.gl dd{margin:0;color:#3b4654}@media(max-width:640px){.gl dl{grid-template-columns:1fr}}</style></head>
 <body>
 <div class="wrap">
 <header>
 <h1>Advanced Therapies Programme Cockpit</h1>
-<p>One view of the gene therapy, cell therapy and CDMO portfolio: where each programme stands, what is at risk, and which decisions are due.</p>
+<p>One view of the gene therapy, cell therapy and CDMO (Contract Development and Manufacturing Organisation) portfolio: where each programme stands, what is at risk, and which decisions are due.</p>
 </header>
-<div class="banner"><strong>Illustrative demo.</strong> Every programme, date and status below is made up. The shape follows what Intas publishes about its Centre of Cell &amp; Gene Therapy (6 AAV gene therapy and 3 lentiviral cell therapy programmes, plus a CDMO business). It is not Intas data.</div>
+<div class="banner"><strong>Illustrative demo.</strong> Every programme, date and status below is made up. The shape follows what Intas publishes about its Centre of Cell &amp; Gene Therapy (6 AAV (Adeno-Associated Virus) gene therapy and 3 lentiviral cell therapy programmes, plus a CDMO business). It is not Intas data.</div>
 
 <div class="tiles" id="tiles"></div>
 
@@ -67,10 +67,10 @@ footer{margin-top:20px;font-size:.8rem;color:var(--mute)}
 <div class="digest">
 <h2>Monday digest <span class="tag">(written automatically from the tracker, then reviewed by a person)</span></h2>
 <ul id="digest"></ul>
-<p class="tag">How it works: the team updates status in one sheet. A scheduled LLM step reads it, drafts this summary, flags gates slipping more than 2 weeks, and lists decisions needed. A person checks it before it goes out. Nothing confidential leaves the company environment.</p>
+<p class="tag">How it works: the team updates status in one sheet. A scheduled LLM (Large Language Model, AI text software) step reads it, drafts this summary, flags gates slipping more than 2 weeks, and lists decisions needed. A person checks it before it goes out. Nothing confidential leaves the company environment.</p>
 </div>
 
-<footer>Stages: Discovery, Process development, Tox and GMP readiness, Regulatory filing, Clinic / Delivery. CDMO projects use: Scoping, Tech transfer, Engineering run, GMP batch, Release.</footer>
+<div class="gl"><h2>Plain-English glossary: what the abbreviations mean</h2><dl><dt>CDMO</dt><dd>Contract Development and Manufacturing Organisation: a company that develops and makes medicines for other companies.</dd><dt>AAV</dt><dd>Adeno-Associated Virus: a small virus used as a vector in gene therapy, mostly to deliver a working gene directly into the body (in vivo).</dd><dt>Lentiviral vector</dt><dd>A vector built from a lentivirus (a retrovirus family) made safe. It inserts genes into cells outside the body (ex vivo), for example into T cells to make CAR-T.</dd><dt>Gene therapy / cell therapy</dt><dd>Gene therapy delivers a gene to treat a disease. Cell therapy gives patients living cells, often modified, as the treatment.</dd><dt>Plasmid DNA</dt><dd>A small loop of DNA used as the starting material for making viral vectors.</dd><dt>Capsid</dt><dd>The protein shell of an AAV particle. Empty capsids contain no gene and are an impurity.</dd><dt>Potency assay</dt><dd>A laboratory test that shows whether the product does what it is meant to do.</dd><dt>GMP</dt><dd>Good Manufacturing Practice: the quality rules a medicine must be made under to be used in people.</dd><dt>Tech transfer</dt><dd>Technology transfer: moving a manufacturing process and its test methods from the client (or lab) to the plant that will make it.</dd><dt>Engineering run</dt><dd>A trial batch at working scale, run before the formal GMP batch to show the process works.</dd><dt>RAG status</dt><dd>Red, Amber, Green: a traffic-light rating of how healthy a programme is.</dd><dt>LLM</dt><dd>Large Language Model: AI software, such as Claude, that reads and writes text.</dd><dt>R&D</dt><dd>Research and Development.</dd></dl></div><footer>Stages: Discovery, Process development, Toxicology and GMP (Good Manufacturing Practice) readiness, Regulatory filing, Clinic / Delivery. CDMO projects use: Scoping, Tech transfer, Engineering run, GMP batch, Release.</footer>
 </div>
 
 <script>
